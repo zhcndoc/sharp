@@ -112,7 +112,7 @@ await sharp(input)
 
 **示例**
 ```js
-// 输出每像素 16 位 RGB
+// Output 16 bits per channel RGB
 await sharp(input)
  .toColourspace('rgb16')
  .toFile('16-bpp.png')

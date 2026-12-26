@@ -1,5 +1,5 @@
 /*!
-  Copyright 2013 Lovell Fuller and others.
+  SPDX-FileCopyrightText: 2013 Lovell Fuller and others
   SPDX-License-Identifier: Apache-2.0
 */
 
@@ -109,6 +109,25 @@ suite('JP2 output', () => {
         () => sharp().jp2({ chromaSubsampling: '4:2:2' }),
         /Expected one of: 4:2:0, 4:4:4 for chromaSubsampling but received 4:2:2 of type string/
       );
+    });
+
+    test('JP2 output strips EXIF metadata by default', async (t) => {
+      t.plan(1);
+      const data = await sharp(fixtures.inputJpgWithExif)
+        .jp2()
+        .toBuffer();
+      const { exif } = await sharp(data).metadata();
+      t.assert.ok(exif === undefined || exif.length === 0);
+    });
+
+    test('JP2 output retains EXIF metadata with withMetadata', async (t) => {
+      t.plan(1);
+      const data = await sharp(fixtures.inputJpgWithExif)
+        .withMetadata()
+        .jp2()
+        .toBuffer();
+      const { exif } = await sharp(data).metadata();
+      t.assert.ok(Buffer.isBuffer(exif) && exif.length > 0);
     });
   }
 

@@ -39,7 +39,7 @@ title: 构造函数
 | [options.autoOrient] | <code>boolean</code> | <code>false</code> | 将其设为 `true` 可旋转/翻转图像以匹配 EXIF `Orientation`（如果存在）。 |
 | [options.sequentialRead] | <code>boolean</code> | <code>true</code> | 将其设为 `false` 可使用随机访问而不是顺序读取。某些操作会自动这样做。 |
 | [options.density] | <code>number</code> | <code>72</code> | 渲染 SVG 和 PDF 图像时使用的 DPI，范围为 1 到 100000。 |
-| [options.ignoreIcc] | <code>number</code> | <code>false</code> | 是否忽略嵌入的 ICC 配置文件（如果有）。 |
+| [options.ignoreIcc] | <code>boolean</code> | <code>false</code> | 是否忽略嵌入的 ICC 配置文件（若有）。 |
 | [options.pages] | <code>number</code> | <code>1</code> | 多页输入（GIF、WebP、TIFF）要提取的页数，全部页数使用 -1。 |
 | [options.page] | <code>number</code> | <code>0</code> | 多页输入（GIF、WebP、TIFF）从第几页开始提取，基于零。 |
 | [options.animated] | <code>boolean</code> | <code>false</code> | 将其设为 `true` 可读取动画图像（GIF、WebP、TIFF）的所有帧/页，相当于将 `pages` 设为 `-1`。 |
@@ -73,7 +73,7 @@ title: 构造函数
 | [options.text.wrap] | <code>string</code> | <code>&quot;&#x27;word&#x27;&quot;</code> | 提供宽度时的自动换行样式，可选：'word'、'char'、'word-char'（优先按单词，失败时按字符）或 'none'。 |
 | [options.join] | <code>Object</code> |  | 描述数组中的输入图像应如何连接。 |
 | [options.join.across] | <code>number</code> | <code>1</code> | 水平连接的图像数量。 |
-| [options.join.animated] | <code>boolean</code> | <code>false</code> | 将其设为 `true` 可将这些图像连接为动画图像。 |
+| [options.join.animated] | <code>boolean</code> | <code>false</code> | 设为 `true` 可将图像拼接成动画图像。不能与 `across` 或 `shim` 同时使用。 |
 | [options.join.shim] | <code>number</code> | <code>0</code> | 在连接图像之间插入的像素数。 |
 | [options.join.background] | <code>string</code> \| <code>Object</code> |  | 由 [color](https://www.npmjs.org/package/color) 模块解析，以提取红、绿、蓝和 alpha 的值。 |
 | [options.join.halign] | <code>string</code> | <code>&quot;&#x27;left&#x27;&quot;</code> | 水平连接图像的水平对齐样式（`'left'`、`'centre'`、`'center'`、`'right'`）。 |

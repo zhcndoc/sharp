@@ -138,7 +138,6 @@ const base64String = data.toBase64();
 
 在 EXIF 元数据中设置输出密度（DPI）。
 
-
 **抛出**:
 
 - <code>Error</code> 无效参数
@@ -147,7 +146,7 @@ const base64String = data.toBase64();
 
 | 参数 | 类型 | 描述 |
 | --- | --- | --- |
-| density | <code>number</code> | 每英寸像素数（DPI）。 |
+| density | <code>number</code> | 每英寸的像素数（DPI），范围为 1 至 100000。 |
 
 **示例**  
 ```js
@@ -178,7 +177,6 @@ const outputWithExif = await sharp(inputWithExif)
 > withExif(exif) ⇒ <code>Sharp</code>
 
 在输出图像中设置 EXIF 元数据，忽略输入图像中的任何 EXIF。
-
 
 **抛出**:
 
@@ -212,7 +210,6 @@ const dataWithExif = await sharp(input)
 > withExifMerge(exif) ⇒ <code>Sharp</code>
 
 在输出图像中更新输入图像的 EXIF 元数据。
-
 
 **抛出**:
 
@@ -268,7 +265,6 @@ const cmykOutputWithIccProfile = await sharp(cmykInputWithIccProfile)
 
 这可以是绝对文件系统路径或内置配置文件名称（`srgb`、`p3`、`cmyk`）。
 
-
 **抛出**:
 
 - <code>Error</code> 无效参数
@@ -279,7 +275,7 @@ const cmykOutputWithIccProfile = await sharp(cmykInputWithIccProfile)
 | --- | --- | --- | --- |
 | icc | <code>string</code> |  | 输出 ICC 配置文件的绝对文件系统路径或内置配置文件名称（srgb、p3、cmyk）。 |
 | [options] | <code>Object</code> |  |  |
-| [options.attach] | <code>number</code> | <code>true</code> | 是否将 ICC 配置文件包含在输出图像的元数据中？ |
+| [options.attach] | <code>boolean</code> | <code>true</code> | 是否在输出图像的元数据中包含 ICC 配置文件？ |
 
 **示例**
 ```js
@@ -357,7 +353,6 @@ const outputWithXmp = await sharp(inputWithXmp)
 
 支持 PNG、JPEG、WebP 和 TIFF 输出。
 
-
 **抛出**:
 
 - <code>Error</code> 无效参数
@@ -422,7 +417,7 @@ Allows setting or updating orientation and density.
 | --- | --- | --- |
 | [options] | <code>Object</code> |  |
 | [options.orientation] | <code>number</code> | Used to update the EXIF `Orientation` tag, an integer between 1 and 8. |
-| [options.density] | <code>number</code> | Pixels per inch (DPI). |
+| [options.density] | <code>number</code> | 每英寸的像素数（DPI），范围为 1 至 100000。 |
 
 **示例**
 ```js
@@ -443,7 +438,6 @@ const data = await sharp(input)
 > toFormat(format, options) ⇒ <code>Sharp</code>
 
 强制输出为给定格式。
-
 
 **抛出**:
 
@@ -469,7 +463,6 @@ const data = await sharp(input)
 
 使用这些 JPEG 选项设置输出图像。
 
-
 **抛出**:
 
 - <code>Error</code> 无效选项
@@ -483,10 +476,10 @@ const data = await sharp(input)
 | [options.chromaSubsampling] | <code>string</code> | <code>&quot;&#x27;4:2:0&#x27;&quot;</code> | 设置为 '4:4:4' 以防止色度子采样，否则默认使用 '4:2:0' 色度子采样 |
 | [options.optimiseCoding] | <code>boolean</code> | <code>true</code> | 优化哈夫曼编码表 |
 | [options.optimizeCoding] | <code>boolean</code> | <code>true</code> | 优化哈夫曼编码表的另一种拼写 |
-| [options.mozjpeg] | <code>boolean</code> | <code>false</code> | 使用 mozjpeg 默认值，相当于 `{ trellisQuantisation: true, overshootDeringing: true, optimiseScans: true, quantisationTable: 3 }` |
-| [options.trellisQuantisation] | <code>boolean</code> | <code>false</code> | 应用 trellis 量化 |
+| [options.mozjpeg] | <code>boolean</code> | <code>false</code> | 使用 mozjpeg 的默认设置，等同于 `{ trellisQuantisation: true, overshootDeringing: true, optimiseScans: true, progressive: true, quantisationTable: 3 }`（处理时间可能增加约 75%） |
+| [options.trellisQuantisation] | <code>boolean</code> | <code>false</code> | 应用 trellis 量化（处理时间可能增加约 45%） |
 | [options.overshootDeringing] | <code>boolean</code> | <code>false</code> | 应用过冲去锯齿 |
-| [options.optimiseScans] | <code>boolean</code> | <code>false</code> | 优化渐进扫描，强制渐进 |
+| [options.optimiseScans] | <code>boolean</code> | <code>false</code> | 优化渐进扫描，并强制使用渐进模式（处理时间可能增加约 40%） |
 | [options.optimizeScans] | <code>boolean</code> | <code>false</code> | 优化渐进扫描的另一种拼写 |
 | [options.quantisationTable] | <code>number</code> | <code>0</code> | 要使用的量化表，整数 0-8 |
 | [options.quantizationTable] | <code>number</code> | <code>0</code> | 量化表的另一种拼写 |
@@ -516,13 +509,11 @@ const data = await sharp(input)
 
 使用这些 PNG 选项设置输出图像。
 
-默认情况下，PNG 输出为每像素 8 位的全彩色。
+默认输出每通道 8 位的全彩 PNG。
 
-1、2 或 4 位每像素的索引 PNG 输入转换为 8 位每像素。
-设置 `palette` 为 `true` 以获取较慢的、索引的 PNG 输出。
+索引色 PNG 输入会转换为每通道 8 位的图像。将 `palette` 设为 `true` 可输出索引色 PNG，处理速度会更慢。
 
-对于 16 位每像素输出，通过 [toColourspace](/api-colour/#tocolourspace) 转换为 `rgb16`。
-
+若要输出每通道 16 位的图像，请通过 [toColourspace](/api-colour/#tocolourspace) 转换为 `rgb16`。
 
 **抛出**:
 
@@ -559,7 +550,7 @@ const data = await sharp(input)
 ```
 **示例**
 ```js
-// 输出 16 位每像素 RGB(A)
+// Output 16 bits per channel RGB(A)
 const data = await sharp(input)
  .toColourspace('rgb16')
  .png()
@@ -571,7 +562,6 @@ const data = await sharp(input)
 > webp([options]) ⇒ <code>Sharp</code>
 
 使用这些 WebP 选项设置输出图像。
-
 
 **抛出**:
 
@@ -620,7 +610,6 @@ const outputWebp = await sharp(inputWebp, { animated: true })
 调色板中的第一个条目保留用于透明度。
 
 如果可能，将重新使用输入图像的调色板。
-
 
 **抛出**:
 
@@ -683,7 +672,6 @@ await sharp('in.gif', { animated: true })
 预构建的二进制文件不包括此项 - 请参阅
 [安装自定义 libvips](/install#custom-libvips)。
 
-
 **抛出**:
 
 - <code>Error</code> 无效选项
@@ -724,7 +712,6 @@ const data = await sharp(input)
 使用这些 TIFF 选项设置输出图像。
 
 通过 [withMetadata](#withmetadata) 可以以每英寸像素设置 `density`，而不是提供 `xres` 和 `yres` 以每毫米像素。
-
 
 **抛出**:
 
@@ -806,7 +793,6 @@ const data = await sharp(input)
 
 对使用 `hevc` 压缩的受专利保护的 HEIC 图像的支持需要使用全局安装的 libvips 编译，并支持 libheif、libde265 和 x265。
 
-
 **抛出**:
 
 - <code>Error</code> 无效选项
@@ -822,7 +808,7 @@ const data = await sharp(input)
 | [options.effort] | <code>number</code> | <code>4</code> | CPU 努力程度，范围在 0（最快）到 9（最慢）之间 |
 | [options.chromaSubsampling] | <code>string</code> | <code>&quot;&#x27;4:4:4&#x27;&quot;</code> | 设置为 '4:2:0' 以使用色度子采样 |
 | [options.bitdepth] | <code>number</code> | <code>8</code> | 将位深度设置为 8、10 或 12 位 |
-| [options.tune] | <code>string</code> | <code>&quot;&#x27;auto&#x27;&quot;</code> | 根据质量指标调整输出，可选 'auto'（默认）、'iq'、'psnr' 或 'ssim' |
+| [options.tune] | <code>string</code> | <code>&quot;&#x27;auto&#x27;&quot;</code> | 按指定质量指标调整输出。可选 'auto'（AV1 默认）、'iq'（仅限 AV1）、'psnr' 或 'ssim'（HEVC 默认） |
 
 **示例**
 ```js
@@ -842,7 +828,6 @@ const data = await sharp(input)
 需要支持 libjxl 的 libvips 编译。
 预构建的二进制文件不包括此项 - 请参阅
 [安装自定义 libvips](/install/#custom-libvips)。
-
 
 **抛出**:
 
@@ -909,7 +894,6 @@ const data = await sharp('input.png')
 使用 `.zip` 或 `.szi` 文件扩展名与 `toFile` 一起写入压缩归档文件格式。
 
 当输出为缓冲区或流时，容器将被设置为 `zip`，否则默认为 `fs`。
-
 
 **抛出**:
 

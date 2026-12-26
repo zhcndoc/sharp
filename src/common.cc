@@ -1,5 +1,5 @@
 /*!
-  Copyright 2013 Lovell Fuller and others.
+  SPDX-FileCopyrightText: 2013 Lovell Fuller and others
   SPDX-License-Identifier: Apache-2.0
 */
 
@@ -198,7 +198,7 @@ namespace sharp {
     }
     descriptor->limitInputPixels = static_cast<uint64_t>(AttrAsInt64(input, "limitInputPixels"));
     descriptor->limitInputChannels = static_cast<uint64_t>(AttrAsInt64(input, "limitInputChannels"));
-    if (HasAttr(input, "access")) {
+    if (HasAttr(input, "sequentialRead")) {
       descriptor->access = AttrAsBool(input, "sequentialRead") ? VIPS_ACCESS_SEQUENTIAL : VIPS_ACCESS_RANDOM;
     }
     // Remove safety features and allow unlimited input
@@ -399,6 +399,7 @@ namespace sharp {
       imageType == ImageType::JP2 ||
       imageType == ImageType::TIFF ||
       imageType == ImageType::HEIF ||
+      imageType == ImageType::JXL ||
       imageType == ImageType::PDF;
   }
 
@@ -1166,21 +1167,4 @@ namespace sharp {
     return image;
   }
 
-  /*
-    Does this image have a gain map?
-  */
-  bool HasGainMap(VImage image) {
-    return image.get_typeof("gainmap") == VIPS_TYPE_BLOB ||
-      image.get_typeof("gainmap-data") == VIPS_TYPE_BLOB;
-  }
-
-  /*
-    Removes gain map, if any.
-  */
-  VImage RemoveGainMap(VImage image) {
-    VImage copy = image.copy();
-    copy.remove("gainmap");
-    copy.remove("gainmap-data");
-    return copy;
-  }
 }  // namespace sharp

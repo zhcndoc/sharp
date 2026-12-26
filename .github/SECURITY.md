@@ -6,6 +6,9 @@ npm view sharp dist-tags.latest
 ```
 
 如需报告漏洞，请使用[电子邮件](https://github.com/lovell/sharp/blob/main/package.json#L5)。
+
+[安全注意事项](#security-considerations)涵盖的主题不属于漏洞报告的范围。
+
 如果你是报告真实问题的人类，我们会在 48 小时内回复。
 提前感谢。
 
@@ -34,7 +37,13 @@ sharp.unblock({
 预构建二进制文件中的 C、C++ 和 Rust 依赖项的最新版本会持续进行模糊测试。
 潜在的安全问题会经过协调和修复，并在公开细节前发布修复信息。
 
+<a id="security-considerations" name="security-considerations"></a>
+
 ### 安全注意事项
+
+#### 解码像素数据前先检查元数据
+
+使用 [metadata](/api-input/#metadata) 可以快速且安全地读取图像头。请在请求输出图像前验证尺寸等属性，此时像素数据尚未解压。
 
 #### 减少内存相关漏洞的影响
 

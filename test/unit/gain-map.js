@@ -1,5 +1,5 @@
 /*!
-  Copyright 2013 Lovell Fuller and others.
+  SPDX-FileCopyrightText: 2013 Lovell Fuller and others
   SPDX-License-Identifier: Apache-2.0
 */
 
@@ -306,6 +306,23 @@ suite('Gain maps', () => {
         chromaSubsampling: '4:4:4',
       },
     );
+  });
+
+  test('keep existing gain map and rotate when not cached', async (t) => {
+    t.plan(3);
+    sharp.cache(false);
+    try {
+      const data = await sharp(fixtures.inputJpgWithGainMap)
+        .keepGainMap()
+        .rotate(90)
+        .toBuffer();
+      const { gainMap, format } = await sharp(data).metadata();
+      t.assert.strictEqual(format, 'jpeg');
+      t.assert.strictEqual(typeof gainMap, 'object');
+      t.assert.ok(Buffer.isBuffer(gainMap.image));
+    } finally {
+      sharp.cache(true);
+    }
   });
 
   test('Cannot keep existing gain map with certain operations', async (t) => {

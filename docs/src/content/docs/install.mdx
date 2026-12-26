@@ -2,6 +2,8 @@
 title: 安装
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
 支持您选择的任意 JavaScript 包管理器。
 
 :::caution
@@ -12,30 +14,47 @@ title: 安装
 请参阅 [跨平台](#cross-platform) 部分
 以帮助决定使用哪个包管理器更合适。
 
+<Tabs>
+<TabItem label="npm">
 ```sh frame="none"
 npm install sharp
 ```
-
+</TabItem>
+<TabItem label="pnpm">
 ```sh frame="none"
 pnpm add sharp
 ```
-
+</TabItem>
+<TabItem label="yarn">
 ```sh frame="none"
 yarn add sharp
 ```
-
+</TabItem>
+<TabItem label="bun">
 ```sh frame="none"
 bun add sharp
 ```
-
+</TabItem>
+<TabItem label="deno">
 ```sh frame="none"
 deno add --quiet npm:sharp
 deno run --allow-env --allow-ffi --allow-read --allow-sys ...
 ```
+</TabItem>
+<TabItem label="vlt">
+```sh frame="none"
+vlt install sharp
+```
+</TabItem>
+</Tabs>
+
+<a id="prerequisites"></a>
 
 ## 先决条件
 
 * Node-API v9 兼容运行时，例如 Node.js >= 20.9.0。
+
+<a id="prebuilt-binaries"></a>
 
 ## 预编译二进制文件
 
@@ -56,6 +75,8 @@ deno run --allow-env --allow-ffi --allow-read --allow-sys ...
 
 这为以下图像格式提供支持：
 JPEG、PNG、Ultra HDR、WebP、AVIF、TIFF、GIF 和 SVG（输入）。
+
+<a id="cross-platform"></a>
 
 ## 跨平台
 
@@ -93,6 +114,8 @@ npm install --cpu=x64 --os=linux --libc=musl sharp
 
 使用 [supportedArchitectures](https://pnpm.io/settings#supportedarchitectures) 配置。
 
+<a id="custom-libvips"></a>
+
 ## 自定义 libvips
 
 若要使用自定义的全局安装版本 libvips 替代所提供的二进制文件，
@@ -103,6 +126,8 @@ npm install --cpu=x64 --os=linux --libc=musl sharp
 [从源代码构建 libvips](https://www.libvips.org/install.html#building-libvips-from-source)。
 
 在 Windows 平台及在 macOS 上通过 Rosetta 运行 Node.js 时，不支持使用全局安装的 libvips。
+
+<a id="building-from-source"></a>
 
 ## 从源代码构建
 
@@ -141,6 +166,8 @@ npm install sharp @img/sharp-wasm32
 * 不支持原生文本渲染。
 * 不支持 [基于瓦片的输出](/api-output#tile)。
 
+<a id="linux-memory-allocator"></a>
+
 ## Linux 内存分配器
 
 大多数基于 glibc 的 Linux 系统
@@ -157,7 +184,7 @@ npm install sharp @img/sharp-wasm32
 
 ## AWS Lambda
 
-The `node_modules` directory of the deployment package must include the binary files for the linux-x64 or linux-arm64 platform corresponding to the selected architecture.
+The `node_modules` directory of the [deployment package](https://docs.aws.amazon.com/lambda/latest/dg/nodejs-package.html) must include the binary files for the linux-x64 or linux-arm64 platform corresponding to the selected architecture.
 
 When building a deployment package on a machine with a different architecture than the target,
 please refer to the [Cross-platform](#cross-platform) section to help determine the appropriate package manager and configure it accordingly.
@@ -176,6 +203,8 @@ A function with 1536 MB provides about 12 times the CPU time of a 128 MB functio
 
 When integrating with AWS API Gateway, make sure the relevant
 [Binary Media Types](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-payload-encodings.html) are configured.
+
+<a id="bundlers"></a>
 
 ## 打包工具
 
@@ -290,6 +319,8 @@ export default defineConfig({
 
 使用 TypeScript 时，请确保 `devDependencies` 中包含 `@types/node` 包。
 
+<a id="fonts"></a>
+
 ## 字体
 
 创建文本图像或渲染包含文本元素的 SVG 图像时，
@@ -314,7 +345,11 @@ Fontconfig error: Cannot load default config file
 
 嵌入式 SVG 字体不被支持。
 
+<a id="known-conflicts"></a>
+
 ## 已知冲突
+
+<a id="canvas-and-windows"></a>
 
 ### Canvas 和 Windows
 
@@ -322,6 +357,8 @@ Fontconfig error: Cannot load default config file
 ```
 The specified procedure could not be found.
 ```
+
+<a id="electron-and-linux"></a>
 
 ### Electron 和 Linux
 
